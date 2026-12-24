@@ -1,23 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { RealWorkspace } from '@/components/real-workspace';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'Real · Your workspace'},{name:'description',content:'A focused, reference-inspired Real scripting workspace with a Luau editor, rich tab management and customizable settings.'},{property:'og:title',content:'Real · Your workspace'},{property:'og:description',content:'Your scripts. Your workspace. Your possibilities.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:RealWorkspace});

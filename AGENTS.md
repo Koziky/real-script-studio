@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start with the desktop workspace in src/components; keep route modules thin to separate editor interactions from routing.
+- Load Monaco only through a lazy client-only boundary and use bundled workers so the editor does not depend on a third-party CDN.
+- This browser replica has no native Roblox execution bridge; never report successful injection or execution.
