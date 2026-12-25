@@ -1,8 +1,7 @@
 import Editor, { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import type { editor } from 'monaco-editor';
-self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+self.MonacoEnvironment = { getWorker: () => new Worker(new URL('./real-editor.worker.ts', import.meta.url), { type: 'module' }) };
 loader.config({ monaco });
 monaco.editor.defineTheme('real-dark', {base:'vs-dark', inherit:true, rules:[{token:'comment', foreground:'667565',fontStyle:'italic'},{token:'keyword',foreground:'89BDE0'},{token:'string',foreground:'CEB88A'},{token:'number',foreground:'B5CEA8'}],colors:{'editor.background':'#101112','editor.foreground':'#BDD6E4','editorLineNumber.foreground':'#56595F','editorLineNumber.activeForeground':'#CCD0D5','editor.lineHighlightBackground':'#16181B','editor.selectionBackground':'#303D50','editorCursor.foreground':'#CBD0D8','editorIndentGuide.background1':'#252729','editorWidget.background':'#191B1E'}});
 export default function RealEditor({code,onChange,onReady,readOnly,fontSize,minimap,wrap,lineNumbers}:{code:string;onChange:(v:string)=>void;onReady:(e:editor.IStandaloneCodeEditor)=>void;readOnly:boolean;fontSize:number;minimap:boolean;wrap:boolean;lineNumbers:boolean}) {
