@@ -12,3 +12,33 @@
 @keyframes page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes sidebar-in{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}@keyframes tab-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}@keyframes panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes notice-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes line-in{from{transform:scaleX(.3)}to{transform:scaleX(1)}}@keyframes blink{50%{opacity:0}}
 @media(min-height:1100px){.bottom-panel{height:180px}.terminal-content{height:142px}}@media(max-width:900px){.explorer{width:205px}.settings-nav{width:160px;padding:27px 15px}.settings-content{padding:30px 23px}.home-page{padding:45px 35px}.hub-page{padding:40px 30px}.script-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.window-controls .icon-button:nth-last-child(3),.window-controls .icon-button:last-child{display:none}.top-nav{gap:5px}.home-actions button{padding:15px}.settings-title{align-items:flex-start;flex-direction:column;gap:14px}}@media(max-width:640px){.explorer{display:none}.titlebar{height:54px;padding:0 10px}.brand-button strong{font-size:16px}.brand-button>svg:last-child{display:none}.top-nav{position:static;transform:none;gap:3px;margin-left:auto;margin-right:8px}.top-nav button{width:28px}.window-controls{gap:2px}.window-controls>span,.window-controls>.icon-button:nth-last-child(2){display:none}.window-controls>.icon-button{width:21px}.editor-toolbar{padding:0 5px;gap:0}.editor-toolbar>button{font-size:9px;padding:6px 5px;gap:3px}.editor-toolbar .toolbar-divider{margin:0 3px}.editor-toolbar>button:nth-of-type(5){display:none}.statusbar{gap:10px}.statusbar .status-preview{display:none}.panel-tabs{gap:13px}.connection-status{display:none}.terminal-time{display:none}.terminal-content{font-size:9px;padding:15px 12px}.settings-page{flex-direction:column}.settings-nav{width:100%;padding:20px 18px;display:flex;flex-direction:row;flex-wrap:wrap;gap:3px;border-right:0;border-bottom:1px solid var(--border)}.settings-nav h2{width:100%;margin-bottom:4px}.settings-nav>p{width:100%;margin-bottom:10px}.settings-nav>button{font-size:9px;gap:6px;padding:8px}.settings-nav>button>svg:last-child,.settings-version{display:none}.settings-content{padding:26px 18px}.home-page{padding:35px 25px}.home-actions{grid-template-columns:1fr;gap:8px}.home-actions button{grid-template-columns:auto 1fr auto;gap:8px 14px;padding:16px}.home-actions button>svg:first-child{grid-column:1;grid-row:1/3;margin:0;align-self:center}.home-actions strong{grid-column:2}.home-actions span{grid-column:2;grid-row:2}.home-actions button>svg:last-child{grid-row:1/3;grid-column:3;align-self:center}.home-tip{flex-wrap:wrap}.hub-page{padding:35px 25px}.script-cards{grid-template-columns:1fr}.clients-page{padding:30px;text-align:center}.clients-page h1{font-size:21px}.editor-context{min-width:290px}.notice{left:14px;right:14px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Animate both opening and closing without replacing the live editor. */
+.explorer-slide{display:grid;grid-template-columns:0fr;transition:grid-template-columns .28s cubic-bezier(.2,.8,.2,1);flex-shrink:0;min-width:0;overflow:hidden}
+.explorer-slide.is-open{grid-template-columns:1fr}
+.explorer-slide>.explorer{min-width:0;overflow:hidden;animation:none;transition:opacity .2s,transform .25s;opacity:0;transform:translateX(-15px)}
+.explorer-slide.is-open>.explorer{opacity:1;transform:none}
+.explorer-slide:not(.is-open)>.explorer{width:0;padding:0;border:0;visibility:hidden}
+.output-slide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1);min-height:0;flex-shrink:0;overflow:hidden}
+.output-slide.is-open{grid-template-rows:1fr}
+.output-slide>.bottom-panel{min-height:0;overflow:hidden;animation:none;transition:opacity .2s,transform .25s;opacity:0;transform:translateY(12px)}
+.output-slide:not(.is-open)>.bottom-panel{height:0;border:0;visibility:hidden}
+.output-slide.is-open>.bottom-panel{opacity:1;transform:none}
+.detached-editor{height:420px;min-width:0;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.top-nav button,.icon-button{transition:background .2s,transform .2s,color .2s}
+.top-nav button:hover,.icon-button:hover{transform:translateY(-2px)}
+.script-tab{transition:background .2s,color .2s}
+.settings-card{animation:page-in .3s ease-out}
+.settings-card:nth-of-type(2){animation-delay:.04s}
+.home-actions button:nth-child(2){animation-delay:.04s}
+.home-actions button:nth-child(3){animation-delay:.08s}
+.home-actions button,.script-cards article{animation:page-in .35s both}
+.real-context [role^=menuitem],.real-dropdown [role=menuitem]{transition:background .12s,color .12s}
+.tree-file{transition:background .18s,transform .18s}
+.tree-file:hover{transform:translateX(3px)}
+.editor-toolbar{overflow-x:auto}
+.editor-toolbar>button{white-space:nowrap;flex-shrink:0}
+.real-shell button:active{transform:scale(.97)}
+.real-shell .search-field{transition:border-color .18s,box-shadow .18s}
+.search-field:focus-within{box-shadow:0 0 0 2px color-mix(in oklch,var(--ring) 12%,transparent)}
+@media(max-width:640px){.explorer-slide.is-open{position:absolute;top:54px;bottom:25px;left:0;z-index:35;box-shadow:15px 0 40px var(--shadow);background:var(--background)}.explorer-slide.is-open>.explorer{display:flex;width:230px}.output-slide .panel-tabs{gap:10px}}
